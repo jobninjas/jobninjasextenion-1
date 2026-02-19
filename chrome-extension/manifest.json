@@ -1,0 +1,79 @@
+{
+    "manifest_version": 3,
+    "name": "jobNinjas: AI Job Copilot",
+    "version": "1.0.0",
+    "description": "1-Click Autofill, Match Scores, and AI Resume Tailoring for job seekers by jobNinjas.ai.",
+    "permissions": [
+        "sidePanel",
+        "storage",
+        "scripting",
+        "activeTab",
+        "tabs",
+        "cookies",
+        "webNavigation"
+    ],
+    "host_permissions": [
+        "https://jobninjas.ai/*",
+        "https://www.jobninjas.ai/*",
+        "https://jobninjas.org/*",
+        "https://www.jobninjas.org/*",
+        "https://jobninjas.io/*",
+        "https://www.jobninjas.io/*",
+        "https://jobninjas.com/*",
+        "https://www.jobninjas.com/*",
+        "https://*.greenhouse.io/*",
+        "https://*.lever.co/*",
+        "https://*.workday.com/*",
+        "https://*.linkedin.com/*"
+    ],
+    "background": {
+        "service_worker": "src/background/background.js"
+    },
+    "action": {
+        "default_title": "Open JobNinjas"
+    },
+    "side_panel": {
+        "default_path": "src/sidepanel/sidepanel.html"
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "<all_urls>"
+            ],
+            "js": [
+                "src/content/autofill-engine-v2.js",
+                "src/content/content.js"
+            ],
+            "run_at": "document_end",
+            "all_frames": true
+        },
+        {
+            "matches": [
+                "https://*.linkedin.com/*"
+            ],
+            "js": [
+                "src/content/linkedin-matcher.js"
+            ],
+            "run_at": "document_end",
+            "all_frames": false
+        }
+    ],
+    "icons": {
+        "16": "icons/icon16.png",
+        "48": "icons/icon48.png",
+        "128": "icons/icon128.png"
+    },
+    "web_accessible_resources": [
+        {
+            "resources": [
+                "icons/bird.png",
+                "icons/icon16.png",
+                "icons/icon48.png",
+                "icons/icon128.png"
+            ],
+            "matches": [
+                "<all_urls>"
+            ]
+        }
+    ]
+}

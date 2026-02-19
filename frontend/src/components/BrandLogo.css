@@ -1,0 +1,39 @@
+.brand-logo-container {
+    display: inline-flex;
+    align-items: baseline;
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: #0f172a;
+    line-height: 1;
+}
+
+.brand-name-static {
+    white-space: nowrap;
+}
+
+.brand-suffix-animating {
+    color: #10b981;
+    margin-left: 0.1em;
+    display: inline-block;
+    min-width: 1.85em;
+    text-align: left;
+    animation: suffixFade 0.5s ease-in-out;
+}
+
+@keyframes suffixFade {
+    from {
+        opacity: 0;
+        transform: translateY(2px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Side Menu / Footer adjustments if needed */
+.side-menu-logo-text .brand-logo-container,
+.footer-logo-row .brand-logo-container {
+    font-size: 1.1rem;
+}

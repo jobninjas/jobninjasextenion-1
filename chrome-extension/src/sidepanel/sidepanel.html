@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jobNinjas AI Copilot</title>
+    <link rel="stylesheet" href="sidepanel.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo-section">
+                <div class="logo-icon"></div>
+                <div class="logo-text">
+                    <h1>jobNinjas</h1>
+                    <p>AI Career Copilot</p>
+                </div>
+            </div>
+            <div style="display: flex; gap: 8px;">
+                <button class="settings-btn">💬</button>
+                <button class="settings-btn">⚙️</button>
+                <button class="settings-btn">❯</button>
+            </div>
+        </header>
+
+        <main id="main-content">
+            <!-- Screen 0: Auth/Welcome -->
+            <div id="auth-screen" class="screen hidden">
+                <div class="hero-card">
+                    <div style="margin-bottom: 20px;">
+                        <img src="../../icons/icon128.png"
+                            style="width: 80px; height: 80px; border-radius: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);" />
+                    </div>
+                    <div class="copilot-intro">
+                        <h2>Connect Your Account</h2>
+                        <p style="margin-bottom: 20px;">Open <strong>jobNinjas.io</strong> to sync your AI profile and
+                            resume data.</p>
+                        <a href="https://jobninjas.io/login" target="_blank" class="btn-primary"
+                            style="text-decoration: none;">
+                            🔑 Go to jobNinjas
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Screen 1: Dashboard (Main) -->
+            <div id="dashboard-screen" class="screen">
+                <!-- Add Job Quick Action -->
+                <div class="hero-card" id="btn-add-job-trigger" style="cursor: pointer;">
+                    <div class="add-btn">+</div>
+                    <p>Add A New Job to Get Job Match Score & Tailor Your Resume</p>
+                </div>
+
+                <!-- Autofill Button -->
+                <div class="action-card" style="text-align: center;">
+                    <button id="btn-autofill" class="btn-primary">Autofill</button>
+                    <p
+                        style="font-size: 0.8rem; color: #666; margin-top: 8px; text-decoration: underline; cursor: pointer;">
+                        <span id="credits-count">0</span> Remaining Credits
+                    </p>
+                </div>
+
+                <!-- Resume Section -->
+                <div class="section-container">
+                    <h3 style="font-size: 0.95rem; font-weight: 700; margin-bottom: 8px;">Resume</h3>
+                    <div class="resume-card">
+                        <div class="resume-info">
+                            <span>📄</span>
+                            <span id="resume-name">No resume selected</span>
+                        </div>
+                        <button class="btn-pill" id="btn-change-resume">Change</button>
+                    </div>
+                </div>
+
+                <!-- Completion Stats -->
+                <div class="completion-stats">
+                    <div class="stats-label">
+                        <span>Completion</span>
+                        <span id="completion-percentage">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div id="progress-fill" class="progress-fill" style="width: 0%;"></div>
+                    </div>
+                </div>
+
+                <!-- Checklist -->
+                <div class="checklist-container">
+                    <h3
+                        style="font-size: 0.85rem; font-weight: 700; color: #666; text-transform: uppercase; margin-bottom: 12px;">
+                        Required</h3>
+                    <ul id="autofill-checklist" class="checklist">
+                        <!-- Items injected by JS -->
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Screen 2: Add Job Form -->
+            <div id="add-job-screen" class="screen hidden">
+                <div class="form-header">
+                    <h2 style="font-size: 1rem; font-weight: 700;">Add a New Job for This Page</h2>
+                    <button class="close-btn" id="btn-close-form">✕</button>
+                </div>
+
+                <div class="form-group-modern">
+                    <label><span style="color: red;">*</span> Job Title</label>
+                    <input type="text" id="job-title-input" placeholder="Enter Job Title">
+                </div>
+
+                <div class="form-group-modern">
+                    <label><span style="color: red;">*</span> URL for Original Posting</label>
+                    <input type="text" id="job-url-input" placeholder="https://...">
+                </div>
+
+                <div class="form-group-modern">
+                    <label><span style="color: red;">*</span> Company Name</label>
+                    <div style="position: relative;">
+                        <input type="text" id="company-name-input" placeholder="Enter the company name">
+                    </div>
+                </div>
+
+                <div class="form-group-modern">
+                    <label><span style="color: red;">*</span> Job Description</label>
+                    <textarea id="job-description-input" rows="8"
+                        placeholder="Please paste the complete job description..."></textarea>
+                </div>
+
+                <button id="btn-save-job" class="btn-primary">Continue</button>
+            </div>
+        </main>
+
+        <!-- Footer Button -->
+        <div id="footer-actions" class="footer-action hidden">
+            <button id="btn-next-step" class="btn-primary">Continue To The Next Page</button>
+        </div>
+    </div>
+
+    <script src="sidepanel.js"></script>
+</body>
+
+</html>
